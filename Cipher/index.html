@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive learning tool for Affine, Hill and Playfair classical ciphers.">
+  <title>CipherLab | Classical Cryptography</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🔐 CipherLab</a>
+      <span class="navbar-text">CLASSICAL CRYPTOGRAPHY LAB</span>
+    </div>
+  </nav>
+
+  <header class="hero text-center">
+    <div class="container">
+      <span class="eyebrow">LEARN • ENCRYPT • DECRYPT</span>
+      <h1>Classical Cipher Visualization</h1>
+      <p>Explore the mathematics behind three historical encryption techniques.</p>
+      <a href="#cipher-options" class="btn btn-light btn-lg mt-2">Explore ciphers</a>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <section id="cipher-options">
+      <div class="section-heading text-center mb-4">
+        <span class="eyebrow">INTERACTIVE WORKSPACE</span>
+        <h2>Choose a cipher</h2>
+        <p>Select an algorithm to see how it transforms your message.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="cipher-card h-100">
+            <div class="cipher-icon">ƒ(x)</div>
+            <h3>Affine Cipher</h3>
+            <p>Uses a linear mathematical function to replace each letter.</p>
+            <div class="formula">E(x) = (ax + b) mod 26</div>
+            <button class="btn btn-primary mt-3" onclick="selectCipher('affine')">Open Affine</button>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="cipher-card h-100">
+            <div class="cipher-icon">▦</div>
+            <h3>Hill Cipher</h3>
+            <p>Uses matrix multiplication to encrypt pairs of letters.</p>
+            <div class="formula">C = K × P mod 26</div>
+            <button class="btn btn-primary mt-3" onclick="selectCipher('hill')">Open Hill</button>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="cipher-card h-100">
+            <div class="cipher-icon">▤</div>
+            <h3>Playfair Cipher</h3>
+            <p>Encrypts pairs of letters using a keyword-based 5×5 grid.</p>
+            <div class="formula">Letter-pair substitution</div>
+            <button class="btn btn-primary mt-3" onclick="selectCipher('playfair')">Open Playfair</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace mt-5" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <span class="eyebrow">CIPHER WORKSPACE</span>
+          <h2 id="cipherTitle" class="mb-0"></h2>
+        </div>
+        <button class="btn btn-outline-secondary" onclick="closeWorkspace()">← All ciphers</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="panel h-100">
+            <h3 class="panel-title">Your input</h3>
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-control mb-3" rows="4" placeholder="Type your plaintext or ciphertext here..."></textarea>
+            <div id="keyInputs"></div>
+            <label for="operation" class="form-label mt-3">Operation</label>
+            <select id="operation" class="form-select mb-3">
+              <option value="encrypt">Encryption</option>
+              <option value="decrypt">Decryption</option>
+            </select>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-primary" onclick="runCipher()">Run cipher</button>
+              <button class="btn btn-outline-secondary" onclick="resetCipher()">Reset</button>
+            </div>
+            <div id="helpText" class="help-text mt-3"></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="panel output-panel h-100">
+            <h3 class="panel-title">Output</h3>
+            <div id="result" class="result-placeholder">Your encrypted or decrypted message will appear here.</div>
+            <div id="visualization" class="mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section mt-5">
+      <h2>About this project</h2>
+      <p>CipherLab is an educational demonstration of classical cryptography. It helps learners understand encryption and decryption through formulas, key values, matrices and step-by-step transformations.</p>
+      <div class="alert alert-warning mb-0"><strong>Educational use only:</strong> Classical ciphers are not secure for protecting modern sensitive information.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>CipherLab</strong> · Classical Cipher Visualization Project
+      <div class="small mt-1">Built with HTML, CSS, JavaScript and Bootstrap 5</div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
